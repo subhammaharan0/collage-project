@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Smart School Management System</title>
+
+<!-- FONT AWESOME -->
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+/* =========================
+   GLOBAL
+========================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#f1f5f9;
+    color:#111827;
+}
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar{
+    width:100%;
+    background:#0f172a;
+    color:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 50px;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+}
+
+.logo i{
+    color:#38bdf8;
+    margin-right:10px;
+}
+
+.nav-links{
+    display:flex;
+    list-style:none;
+    gap:25px;
+}
+
+.nav-links a{
+    color:white;
+    text-decoration:none;
+    font-size:17px;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:#38bdf8;
+}
+
+/* =========================
+   HERO SECTION
+========================= */
+
+.hero{
+    height:90vh;
+    background:linear-gradient(to right,#2563eb,#7c3aed);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    padding:20px;
+}
+
+.hero-content h1{
+    font-size:65px;
+    margin-bottom:20px;
+}
+
+.hero-content p{
+    font-size:24px;
+    margin-bottom:25px;
+}
+
+.hero-content button{
+    padding:15px 35px;
+    border:none;
+    border-radius:12px;
+    background:white;
+    color:#2563eb;
+    font-size:18px;
+    cursor:pointer;
+    transition:0.3s;
+    font-weight:bold;
+}
+
+.hero-content button:hover{
+    transform:scale(1.1);
+}
+
+/* =========================
+   SEARCH SECTION
+========================= */
+
+.search-section{
+    padding:40px;
+    text-align:center;
+}
+
+.search-section input{
+    width:60%;
+    padding:16px;
+    border-radius:12px;
+    border:2px solid #cbd5e1;
+    font-size:18px;
+    outline:none;
+}
+
+/* =========================
+   SECTIONS
+========================= */
+
+.students-section,
+.teachers-section,
+.about-section{
+    padding:60px 40px;
+}
+
+.students-section h2,
+.teachers-section h2,
+.about-section h2{
+    text-align:center;
+    margin-bottom:40px;
+    font-size:42px;
+    color:#0f172a;
+}
+
+/* =========================
+   CARD CONTAINER
+========================= */
+
+.card-container{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:30px;
+}
+
+/* =========================
+   STUDENT CARD
+========================= */
+
+.student-card,
+.teacher-card{
+    background:white;
+    width:330px;
+    border-radius:20px;
+    overflow:hidden;
+    box-shadow:0 10px 20px rgba(0,0,0,0.1);
+    transition:0.4s;
+}
+
+.student-card:hover,
+.teacher-card:hover{
+    transform:translateY(-10px);
+}
+
+.student-card img,
+.teacher-card img{
+    width:100%;
+    height:240px;
+    object-fit:cover;
+}
+
+.card-content{
+    padding:20px;
+}
+
+.card-content h3{
+    margin-bottom:15px;
+    color:#1e293b;
+}
+
+.card-content p{
+    margin:10px 0;
+    font-size:15px;
+}
+
+.card-content button{
+    width:100%;
+    padding:12px;
+    margin-top:15px;
+    border:none;
+    border-radius:10px;
+    background:#2563eb;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.card-content button:hover{
+    background:#1d4ed8;
+}
+
+/* =========================
+   ABOUT
+========================= */
+
+.about-section{
+    background:white;
+}
+
+.about-section p{
+    max-width:900px;
+    margin:auto;
+    text-align:center;
+    line-height:1.9;
+    font-size:18px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer{
+    background:#0f172a;
+    color:white;
+    text-align:center;
+    padding:25px;
+    margin-top:30px;
+}
+
+/* =========================
+   ID CARD MODAL
+========================= */
+
+.modal{
+    display:none;
+    position:fixed;
+    z-index:9999;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.7);
+    justify-content:center;
+    align-items:center;
+}
+
+.modal-content{
+    background:white;
+    width:350px;
+    border-radius:20px;
+    overflow:hidden;
+    animation:popup 0.4s ease;
+}
+
+@keyframes popup{
+    from{
+        transform:scale(0.7);
+    }
+    to{
+        transform:scale(1);
+    }
+}
+
+.id-header{
+    background:#2563eb;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+
+.id-body{
+    padding:25px;
+    text-align:center;
+}
+
+.id-body img{
+    width:130px;
+    height:130px;
+    border-radius:50%;
+    object-fit:cover;
+    border:5px solid #2563eb;
+    margin-bottom:15px;
+}
+
+.id-body h3{
+    margin-bottom:10px;
+}
+
+.close-btn{
+    width:100%;
+    padding:12px;
+    border:none;
+    background:#ef4444;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media(max-width:768px){
+
+    .navbar{
+        flex-direction:column;
+        gap:15px;
+        padding:20px;
+    }
+
+    .nav-links{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .hero-content h1{
+        font-size:40px;
+    }
+
+    .hero-content p{
+        font-size:18px;
+    }
+
+    .search-section input{
+        width:90%;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<nav class="navbar">
+
+    <div class="logo">
+        <i class="fa-solid fa-school"></i>
+        Smart School
+    </div>
+
+    <ul class="nav-links">
+
+        <li><a href="#home">Home</a></li>
+
+        <li><a href="#students">Students</a></li>
+
+        <li><a href="#teachers">Teachers</a></li>
+
+        <li><a href="#about">About</a></li>
+
+    </ul>
+
+</nav>
+
+<!-- =========================
+     HERO SECTION
+========================= -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <h1>School Management System</h1>
+
+        <p>
+            Student & Teacher Information Project
+        </p>
+
+        <button onclick="welcomeMessage()">
+            Explore Project
+        </button>
+
+    </div>
+
+</section>
+
+<!-- =========================
+     SEARCH
+========================= -->
+
+<section class="search-section">
+
+    <input type="text"
+    id="searchInput"
+    placeholder="Search Student Name...">
+
+</section>
+
+<!-- =========================
+     STUDENTS SECTION
+========================= -->
+
+<section class="students-section" id="students">
+
+    <h2>Student Information</h2>
+
+    <div class="card-container">
+
+        <!-- STUDENT 1 -->
+
+        <div class="student-card">
+
+            <img src="https://i.imgur.com/Z6X8B8M.png">
+
+            <div class="card-content">
+
+                <h3>Rahul Kumar</h3>
+
+                <p><strong>Roll No:</strong> 101</p>
+
+                <p><strong>Class:</strong> 10th</p>
+
+                <p><strong>Section:</strong> A</p>
+
+                <p><strong>Mobile:</strong> 9876543210</p>
+
+                <p><strong>Blood Group:</strong> O+</p>
+
+                <p><strong>Address:</strong> Delhi</p>
+
+                <button onclick="openCard(
+                    'Rahul Kumar',
+                    '101',
+                    '10th',
+                    '9876543210',
+                    'https://i.imgur.com/Z6X8B8M.png'
+                )">
+
+                    View ID Card
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- STUDENT 2 -->
+
+        <div class="student-card">
+
+            <img src="https://i.imgur.com/2DhmtJ4.png">
+
+            <div class="card-content">
+
+                <h3>Priya Sharma</h3>
+
+                <p><strong>Roll No:</strong> 102</p>
+
+                <p><strong>Class:</strong> 9th</p>
+
+                <p><strong>Section:</strong> B</p>
+
+                <p><strong>Mobile:</strong> 9876501234</p>
+
+                <p><strong>Blood Group:</strong> A+</p>
+
+                <p><strong>Address:</strong> Mumbai</p>
+
+                <button onclick="openCard(
+                    'Priya Sharma',
+                    '102',
+                    '9th',
+                    '9876501234',
+                    'https://i.imgur.com/2DhmtJ4.png'
+                )">
+
+                    View ID Card
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- STUDENT 3 -->
+
+        <div class="student-card">
+
+            <img src="https://i.imgur.com/qIufhof.png">
+
+            <div class="card-content">
+
+                <h3>Aman Das</h3>
+
+                <p><strong>Roll No:</strong> 103</p>
+
+                <p><strong>Class:</strong> 8th</p>
+
+                <p><strong>Section:</strong> C</p>
+
+                <p><strong>Mobile:</strong> 9999999999</p>
+
+                <p><strong>Blood Group:</strong> B+</p>
+
+                <p><strong>Address:</strong> Odisha</p>
+
+                <button onclick="openCard(
+                    'Aman Das',
+                    '103',
+                    '8th',
+                    '9999999999',
+                    'https://i.imgur.com/qIufhof.png'
+                )">
+
+                    View ID Card
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================
+     TEACHERS SECTION
+========================= -->
+
+<section class="teachers-section" id="teachers">
+
+    <h2>Teacher Information</h2>
+
+    <div class="card-container">
+
+        <!-- TEACHER 1 -->
+
+        <div class="teacher-card">
+
+            <img src="https://i.imgur.com/YXOvdOS.png">
+
+            <div class="card-content">
+
+                <h3>Mr. Sharma</h3>
+
+                <p><strong>Subject:</strong> Mathematics</p>
+
+                <p><strong>Experience:</strong> 10 Years</p>
+
+                <p><strong>Mobile:</strong> 9871234567</p>
+
+                <button onclick="teacherContact()">
+                    Contact Teacher
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- TEACHER 2 -->
+
+        <div class="teacher-card">
+
+            <img src="https://i.imgur.com/YXOvdOS.png">
+
+            <div class="card-content">
+
+                <h3>Mrs. Das</h3>
+
+                <p><strong>Subject:</strong> Science</p>
+
+                <p><strong>Experience:</strong> 8 Years</p>
+
+                <p><strong>Mobile:</strong> 9811111111</p>
+
+                <button onclick="teacherContact()">
+                    Contact Teacher
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- =========================
+     ABOUT
+========================= -->
+
+<section class="about-section" id="about">
+
+    <h2>About Project</h2>
+
+    <p>
+
+        This Smart School Management System is created using
+        HTML, CSS, and JavaScript.
+
+        This project includes Student Identity Cards,
+        Teacher Information,
+        Search Features,
+        Responsive Design,
+        Interactive Buttons,
+        Smooth Animations,
+        and Modern School Management UI.
+
+        This project is perfect for School Exhibition,
+        School Practical File,
+        and Computer Science Projects.
+
+    </p>
+
+</section>
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    <p>
+        © 2026 Smart School Management System
+    </p>
+
+</footer>
+
+<!-- =========================
+     ID CARD MODAL
+========================= -->
+
+<div class="modal" id="idModal">
+
+    <div class="modal-content">
+
+        <div class="id-header">
+
+            <h2>Student ID Card</h2>
+
+        </div>
+
+        <div class="id-body">
+
+            <img id="studentImage">
+
+            <h3 id="studentName"></h3>
+
+            <p id="studentRoll"></p>
+
+            <p id="studentClass"></p>
+
+            <p id="studentMobile"></p>
+
+        </div>
+
+        <button class="close-btn"
+        onclick="closeCard()">
+
+            Close
+
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+/* =========================
+   WELCOME MESSAGE
+========================= */
+
+function welcomeMessage(){
+
+    alert(
+        "Welcome To Smart School Management System"
+    );
+
+}
+
+/* =========================
+   TEACHER CONTACT
+========================= */
+
+function teacherContact(){
+
+    alert(
+        "Teacher Contact Feature Activated"
+    );
+
+}
+
+/* =========================
+   OPEN ID CARD
+========================= */
+
+function openCard(name, roll, studentClass, mobile, image){
+
+    document.getElementById("idModal")
+    .style.display = "flex";
+
+    document.getElementById("studentName")
+    .innerText = name;
+
+    document.getElementById("studentRoll")
+    .innerText = "Roll No: " + roll;
+
+    document.getElementById("studentClass")
+    .innerText = "Class: " + studentClass;
+
+    document.getElementById("studentMobile")
+    .innerText = "Mobile: " + mobile;
+
+    document.getElementById("studentImage")
+    .src = image;
+
+}
+
+/* =========================
+   CLOSE ID CARD
+========================= */
+
+function closeCard(){
+
+    document.getElementById("idModal")
+    .style.display = "none";
+
+}
+
+/* =========================
+   SEARCH SYSTEM
+========================= */
+
+const searchInput =
+document.getElementById("searchInput");
+
+searchInput.addEventListener("keyup", function(){
+
+    let filter =
+    searchInput.value.toLowerCase();
+
+    let cards =
+    document.querySelectorAll(".student-card");
+
+    cards.forEach(card => {
+
+        let name =
+        card.querySelector("h3")
+        .innerText.toLowerCase();
+
+        if(name.includes(filter)){
+
+            card.style.display = "block";
+
+        }
+
+        else{
+
+            card.style.display = "none";
+
+        }
+
+    });
+
+});
+
+/* =========================
+   CLOSE MODAL OUTSIDE CLICK
+========================= */
+
+window.onclick = function(event){
+
+    let modal =
+    document.getElementById("idModal");
+
+    if(event.target == modal){
+
+        modal.style.display = "none";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
